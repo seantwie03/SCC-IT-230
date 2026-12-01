@@ -83,6 +83,7 @@ test("production metadata publishes canonical weeks with reviewed Week 01 detail
             "w13",
             "w14",
             "w15",
+            "w16",
         ],
     );
     const week = catalog.presentations.find(({ id }) => id === "w01");
