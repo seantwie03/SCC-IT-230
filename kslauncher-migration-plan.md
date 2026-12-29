@@ -1,6 +1,6 @@
 # kslauncher migration plan
 
-Move the RHEL lab for SCC-IT-230 from the `rhel-lab` repository's playbooks to `kslauncher`, keep its definition in SCC-IT-230, and then retire `start-latest-snapshot`. The work spans three repositories: `kslauncher` (step 0), SCC-IT-230 (steps 1 to 4), and this one (step 5).
+Move the RHEL lab for SCC-IT-230 from the `rhel-lab` repository's playbooks to `kslauncher`, keep its definition in SCC-IT-230, and then retire `start-latest-snapshot`. The work spans three repositories: `kslauncher` (step 0), SCC-IT-230 (steps 1 to 4), and homelab-automation (step 5).
 
 `start-latest-snapshot` stays installed until step 5, because the current lab depends on it.
 
@@ -35,7 +35,7 @@ This replaces `rhel-lab`'s `configure_vms.yml`, which adds what the kickstart do
 
 - [ ] Port the `base` role (convenience packages, terminfo for Kitty and Ghostty, and the Vim configuration) and the `serial_console` role (GRUB2, the kernel's `console=` arguments, and the repair shells' size) to `lab/playbook/`.
 - [ ] Get the inventory from `kslauncher inventory` instead of keeping a second list of hosts. It uses the first entry in `ssh_users`, which is `student`, so the play sets `remote_user` or `become` as needed. An inventory's `ansible_user` overrides `remote_user`, so check which one takes effect.
-- [ ] Leave `rhel-lab`'s `virtualization` role behind, since this repository's `libvirt` role sets up the host, and `community.libvirt` with it, since `kslauncher` creates the VMs.
+- [ ] Leave `rhel-lab`'s `virtualization` role behind, since homelab-automation's `libvirt` role sets up the host, and `community.libvirt` with it, since `kslauncher` creates the VMs.
 - [ ] Run the playbook twice. The second run should change nothing.
 - [ ] Take the baseline snapshot after the playbook, with the VMs running. An online snapshot resumes with the disk names it was taken with, while a boot can reorder them: 6 of 51 measured boots of `servera` named the OS disk `sdd`. Check with `lsblk` that the OS disk is `sda` before taking it. This is why step 0 comes first.
 - [ ] Compare the new lab with `docs/lab-environments.md`: disks, interface, `sudo`, SSH between hosts, installed packages, GRUB2 on the serial port, and the repair shells.
